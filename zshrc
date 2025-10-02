@@ -267,9 +267,10 @@ export PYTHONPATH="$WINDBORNE_DIR/infra:$PYTHONPATH"
 alias amslah='make -f $(git rev-parse --show-toplevel 2> /dev/null || echo ~ )/amslah/Makefile'
 alias al="amslah"
 
+source ~/.secrets.sh
+alias ai='aichat -e'
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-alias ai='aichat -e'
 
 . "$HOME/.cargo/env"
