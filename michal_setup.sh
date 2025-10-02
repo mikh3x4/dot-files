@@ -19,6 +19,12 @@ sudo add-apt-repository ppa:neovim-ppa/unstable -y
 sudo apt update
 sudo apt install -y neovim
 
+
+# Stuff beyond here isn't needed
+exit
+
+curl -fsSL https://claude.ai/install.sh | bash
+
 # Set zsh as the default shell for the current user
 chsh -s "$(which zsh)"
 
