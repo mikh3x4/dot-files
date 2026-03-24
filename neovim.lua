@@ -2,6 +2,13 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+vim.filetype.add({
+  extension = {
+    cppz = 'cpp',
+    hz = 'cpp',
+  },
+})
+
 vim.api.nvim_set_keymap('i', 'jk', '<Esc>', { noremap = true })
 vim.api.nvim_set_keymap('t', 'jk', '<C-\\><C-n>', { noremap = true })
 
@@ -740,8 +747,9 @@ augroup remember_folds
 augroup END
 ]], false)
 
--- autoopens fold
+-- autoopens fold, re-apply treesitter foldmethod after loadview
 vim.api.nvim_exec([[
+  autocmd BufWinEnter * silent! set foldmethod=expr foldexpr=nvim_treesitter#foldexpr()
   autocmd BufWinEnter * silent! :%foldopen!
   set foldlevelstart=99
   au InsertLeave,TextChanged *.py set foldmethod=expr
@@ -771,10 +779,6 @@ vim.api.nvim_exec([[
   augroup END
 ]], false)
 
-vim.cmd([[
-  autocmd BufNewFile,BufRead *.cppz set filetype=cpp
-  autocmd BufNewFile,BufRead *.hz set filetype=cpp
-]])
 
 
 
